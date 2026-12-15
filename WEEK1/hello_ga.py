@@ -14,7 +14,7 @@ import random
 TARGET = "HELLO WORLD"
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ "   # every character a string is allowed to have
 POP_SIZE = 100                          # how many strings live in each generation
-MUTATION_RATE = 0.01                    # chance that each character gets randomly changed
+MUTATION_RATE = 0                    # chance that each character gets randomly changed
 MAX_GENERATIONS = 1000                  # give up after this many generations
 
 
@@ -31,7 +31,10 @@ def random_string():
     """
     # TODO: your code here
     pass
-
+    string=""
+    for _ in range(len(TARGET)):
+        string+=random.choice(CHARS)
+    return string   
 
 def fitness(s):
     """
@@ -47,7 +50,11 @@ def fitness(s):
     """
     # TODO: your code here
     pass
-
+    count = 0
+    for i in range(len(TARGET)):
+        if s[i]==TARGET[i] :
+            count+=1
+    return count
 
 def pick_parent(population):
     """
@@ -65,8 +72,14 @@ def pick_parent(population):
     """
     # TODO: your code here
     pass
-
-
+    the_three=random.sample(population,3)
+    # bestfit=0
+    # for s in the_three:
+    #     bestfit=max(bestfit,fitness(s))
+    #     if fitness(s)==bestfit :
+    #         bestsam=s
+    # return bestsam      
+    return max(the_three,key=fitness)  
 def crossover(a, b):
     """
     Make a child from two parents:
@@ -79,8 +92,8 @@ def crossover(a, b):
     """
     # TODO: your code here
     pass
-
-
+    half=len(a)//2
+    return a[:half]+b[half:]
 def mutate(s, rate=MUTATION_RATE):
     """
     Go through each character of s. With probability `rate`,
@@ -98,8 +111,13 @@ def mutate(s, rate=MUTATION_RATE):
     """
     # TODO: your code here
     pass
-
-
+    newstring=""
+    for c in s:
+        if random.random()<rate:
+            newstring+=random.choice(CHARS)
+        else:
+            newstring+=c
+    return newstring        
 def main():
     """
     Run the whole genetic algorithm.
@@ -126,8 +144,27 @@ def main():
     """
     # TODO: your code here
     pass
-
-
+    # population=random.sample(random_string,POP_SIZE)
+    population=[]
+    for i in range(POP_SIZE):
+        population+=[random_string()]
+    for i in range(MAX_GENERATIONS):
+         best=max(population,key=fitness)
+         print(f"Gen {i}: {best}  {fitness(best)}/11 ",sep=" ")
+         if fitness(best)==len(TARGET):
+             print("Done!")
+             break
+         newpopulation=[best]
+         while(len(newpopulation)<POP_SIZE):
+             parent1=pick_parent(population)
+             parent2=pick_parent(population)
+             s=crossover(parent1,parent2)
+             child=mutate(s)
+             newpopulation+=[child]
+         population=newpopulation
+    else:
+        print("Did not converge")    
+        
 # ---------------- Tests: run this file to check your functions ----------------
 if __name__ == "__main__":
 
@@ -164,4 +201,4 @@ if __name__ == "__main__":
 
     print("\nAll tests passed! Now uncomment main() below and run again.")
 
-    # main()
+    main()

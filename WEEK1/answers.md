@@ -1,0 +1,2 @@
+MUTATION_RATE=0 No new characters are introduced,if characters in the selected parents aren't in the requiured position, crossover maynot produce better child and eventually the best never changes and the algorithm doesn't converge.
+MUTATION_RATE=0.5 Characters are changed at 50% rate , about 5,6 of 11 characters gets changed and useful characteristics of parents are lost and the algorithm maynot converge.
